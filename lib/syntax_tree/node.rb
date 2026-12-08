@@ -1774,8 +1774,24 @@ module SyntaxTree
     # because there is nothing to be consistent with.
     class Identity
       def format_key(q, key)
-        if key.is_a?(Label)
+        case key
+        when Label
           q.format(key)
+        when DynaSymbol
+          # A dynamic symbol used as a hash key prints without its colon,
+          # because the colon could change sides. Here it stays on whichever
+          # side it was on in the source.
+          if key.quote.start_with?(":")
+            q.text(":")
+            q.format(key)
+            q.text(" =>")
+          elsif key.quote.start_with?("%s")
+            q.format(key)
+            q.text(" =>")
+          else
+            q.format(key)
+            q.text(":")
+          end
         else
           q.format(key)
           q.text(" =>")

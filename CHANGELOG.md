@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+### Changed
+
+- Dynamic symbol hash keys (e.g. `:"foo #{bar}" =>` and `"foo #{bar}":`) are no longer turned into string keys when the hash contains an omitted value.
+
 ## [6.3.0] - 2025-07-16
 
 ### Added

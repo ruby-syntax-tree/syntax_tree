@@ -23,3 +23,7 @@ foo(
   bar: barrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,
   baz: bazzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 )
+% # >= 3.1.0
+foo(bar:, :"baz #{qux}" => 1)
+% # >= 3.1.0
+foo(bar:, "baz #{qux}": 1)
