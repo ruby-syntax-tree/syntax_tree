@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep quoted symbol keys valid in hash patterns.
+
 ## [6.3.0] - 2025-07-16
 
 ### Added

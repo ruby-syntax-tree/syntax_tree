@@ -4759,10 +4759,12 @@ module SyntaxTree
     # lot of rules because it could be in many different contexts with many
     # different kinds of escaping.
     def quotes(q)
-      # If we're inside of an assoc node as the key, then it will handle
-      # printing the : on its own since it could change sides.
+      # Hashes and hash patterns print the colon for their keys. A symbol in
+      # the value position still needs its own colon.
       parent = q.parent
-      hash_key = parent.is_a?(Assoc) && parent.key == self
+      hash_key =
+        (parent.is_a?(Assoc) && parent.key == self) ||
+          (parent.is_a?(HshPtn) && parent.keywords.assoc(self))
 
       if quote.start_with?("%s")
         # Here we're going to check if there is a closing character, a new line,
